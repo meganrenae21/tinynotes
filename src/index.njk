@@ -11,7 +11,7 @@ pagination:
 ---
 
 <ul class="index">
-    {% for note in notes %}
+    {% for note in notes | reverse %}
     <li><span class="index-title"><span class="index-date">{{ note.data.date | shortDate }}</span> - <a href={{ note.url }}>{{ note.data.title }}</a></span><span class="index-tags">{% for tag in note.data.tags %}<a class="index-tag-link" href="/tags/{{ tag }}/">{{ tag }}</a> {% endfor %}</span></li>
     {% endfor %}
 </ul>
